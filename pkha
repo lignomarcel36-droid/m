@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pharmacie Manager</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    input, button { margin: 5px; padding: 10px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 20px;}
+    td, th { border: 1px solid black; padding: 10px; }
+  </style>
+</head>
+<body>
+
+<h2>Gestion de Pharmacie 💊</h2>
+
+<input type="text" id="name" placeholder="Nom du médicament">
+<input type="number" id="qty" placeholder="Quantité">
+<button onclick="addMed()">Ajouter</button>
+
+<table>
+  <thead>
+    <tr>
+      <th>Nom</th>
+      <th>Quantité</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody id="list"></tbody>
+</table>
+
+<script>
+let meds = [];
+
+function addMed() {
+  let name = document.getElementById('name').value;
+  let qty = document.getElementById('qty').value;
+
+  meds.push({name, qty});
+  display();
+}
+
+function sell(index) {
+  if (meds[index].qty > 0) {
+    meds[index].qty--;
+  }
+  display();
+}
+
+function display() {
+  let table = document.getElementById('list');
+  table.innerHTML = "";
+
+  meds.forEach((med, i) => {
+    let warning = med.qty < 5 ? "⚠️" : "";
+    table.innerHTML += `
+      <tr>
+        <td>${med.name}</td>
+        <td>${med.qty} ${warning}</td>
+        <td><button onclick="sell(${i})">Vendre</button></td>
+      </tr>
+    `;
+  });
+}
+</script>
+
+</body>
+</html>
